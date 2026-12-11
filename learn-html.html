@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn HTML</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --ink: #151a21;
+    --muted: #5b6472;
+    --line: #e6e9ee;
+    --brand: #2563eb;
+    --brand-dark: #1d4ed8;
+    --ok: #0f9d58;
+    --bad: #c02525;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 28px 15px;
+    background: rgba(255, 255, 255, .94);
+    backdrop-filter: saturate(1.6) blur(10px);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  .brand { font-weight: 700; font-size: 18px; letter-spacing: -.01em; }
+  .brand span { color: var(--brand); }
+  .stats { display: flex; gap: 26px; }
+  .stat { display: flex; flex-direction: column; gap: 1px; line-height: 1.3; }
+  .stat > span {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: #7a8494;
+  }
+  .stat b { color: var(--ink); font-weight: 650; font-size: 15px; font-variant-numeric: tabular-nums; }
+
+  .layout {
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    max-width: 1180px;
+    margin: 28px auto;
+    padding: 0 24px 96px;
+  }
+  .rail {
+    position: sticky;
+    top: 92px;
+    flex: 0 0 280px;
+    width: 280px;
+    max-height: calc(100vh - 116px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+  }
+  .rail .head {
+    padding: 12px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #6b7280;
+    border-bottom: 1px solid #eef0f3;
+  }
+  .lvl {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #f1f3f6;
+    padding: 12px 16px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .lvl:last-child { border-bottom: 0; }
+  .lvl:hover { background: #f8fafc; }
+  .lvl.now { background: #eff4ff; color: var(--brand-dark); font-weight: 600; box-shadow: inset 3px 0 0 var(--brand); }
+  .num {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #eef0f3;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .lvl.now .num { background: var(--brand); color: #fff; }
+
+  .card {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 34px 38px 30px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 10px 28px -18px rgba(16, 24, 40, .22);
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #6b7280;
+    margin: 0 0 6px;
+  }
+  h1 { font-size: 30px; line-height: 1.22; margin: 0 0 18px; letter-spacing: -.015em; }
+  h2 { font-size: 19px; margin: 26px 0 8px; }
+  p { margin: 0 0 13px; }
+  #body p, #body li { max-width: 68ch; }
+  #body p:last-child { margin-bottom: 0; }
+
+  .work { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .work .pane { min-width: 0; }
+  .work .label { margin-top: 0; }
+  .work textarea, .work iframe { min-height: 300px; }
+  .work iframe { height: 300px; }
+  code {
+    background: #f2f4f7;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-family: ui-monospace, Consolas, "Courier New", monospace;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  pre {
+    background: #0f172a;
+    color: #e6edf7;
+    border-radius: 10px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    margin: 0 0 10px;
+    font-family: ui-monospace, Consolas, "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  pre code {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+    white-space: pre;
+  }
+  .demo {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: #fbfcfd;
+    margin: 0 0 8px;
+    overflow-x: auto;
+  }
+  .demo table { border-collapse: collapse; }
+  .demo th, .demo td { border: 1px solid #d6dbe3; padding: 6px 10px; text-align: left; }
+  .demo th { text-align: center; }
+  .demo th { background: #f2f4f7; }
+  .demo > :last-child { margin-bottom: 0; }
+  .demo h1 { font-size: 23px; margin: 0 0 8px; }
+  .demo ul { margin: 0; padding-left: 22px; }
+  .note {
+    background: #f7f9fc;
+    border-left: 3px solid var(--brand);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 0 0 12px;
+    font-size: 15px;
+    color: #3b4552;
+  }
+  .goal {
+    background: #eff4ff;
+    border: 1px solid #cfdcfb;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 0 0 14px;
+    font-size: 16px;
+  }
+  .label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 18px 0 6px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 12px;
+    border: 1px solid #d6dbe3;
+    border-radius: 10px;
+    font-family: ui-monospace, Consolas, "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    resize: vertical;
+    background: #fff;
+    color: var(--ink);
+  }
+  textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+  iframe {
+    width: 100%;
+    min-height: 140px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+  }
+  .btn {
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    background: var(--brand);
+    color: #fff;
+    border: 1px solid var(--brand);
+    border-radius: 8px;
+    padding: 10px 18px;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--brand-dark); }
+  .btn.ghost { background: #fff; color: var(--brand); border-color: #c7d5f5; }
+  .btn.ghost:hover { background: #eff4ff; }
+  .btn.ok { background: var(--ok); border-color: var(--ok); }
+  .btn.ok:hover { background: #0c8a4c; }
+  .btn:focus-visible { outline: 2px solid var(--brand-dark); outline-offset: 2px; }
+  button { -webkit-tap-highlight-color: transparent; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; margin-top: 20px; }
+  .row .btn.ghost { margin-right: auto; }
+  .say { margin: 10px 0 0; font-size: 15px; font-weight: 600; min-height: 22px; }
+  .say.ok { color: #0f7a45; }
+  .say.no { color: var(--bad); }
+  .say.try { color: #8a5a00; }
+  .try {
+    background: #effaf3;
+    border: 1px solid #bfe8d2;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 12px 0 0;
+    font-size: 15px;
+  }
+  .try b { color: #0f7a45; }
+  .qtext { font-size: 18px; font-weight: 600; margin: 0 0 12px; }
+  .fill { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 19px; margin: 0 0 14px; }
+  .fill input {
+    font: inherit;
+    width: 190px;
+    max-width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #d6dbe3;
+    border-bottom: 3px solid var(--brand);
+    border-radius: 8px 8px 4px 4px;
+    background: #f8fafc;
+    color: var(--ink);
+  }
+  .fill input:focus { outline: 2px solid var(--brand); outline-offset: 1px; background: #fff; }
+  .fill input.good { border-color: var(--ok); border-bottom-color: var(--ok); background: #effaf3; }
+  .fill input.bad { border-color: var(--bad); border-bottom-color: var(--bad); background: #fdf2f2; }
+  .opts { display: flex; flex-direction: column; gap: 8px; max-width: 460px; }
+  .opt {
+    font: inherit;
+    text-align: left;
+    background: #fff;
+    border: 1px solid #d6dbe3;
+    border-radius: 10px;
+    padding: 11px 14px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .opt:hover:not(:disabled) { border-color: var(--brand); background: #f7f9ff; }
+  .opt:disabled { cursor: default; }
+  .opt:focus-visible { outline: 2px solid var(--brand-dark); outline-offset: 2px; }
+  .opt.right { border-color: var(--ok); background: #effaf3; color: #0f7a45; font-weight: 600; }
+  .opt.wrong { border-color: #e3b4b4; background: #fdf2f2; color: #8b2020; }
+  .result { font-size: 20px; margin: 0 0 12px; }
+  .complete { text-align: center; padding: 24px 0; }
+
+  .lvl .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  #body p code, #body li code { white-space: normal; overflow-wrap: anywhere; }
+  /* Buttons stay visible at the bottom of the card, even when it scrolls. */
+  .card .row { position: sticky; bottom: 0; background: var(--card); padding-bottom: 14px; z-index: 2; }
+  /* Done levels get a green tick. */
+  .lvl.done .num { background: var(--ok); color: #fff; }
+  .lvl.done.now .num { background: var(--brand); }
+  /* Progress bar in the header. */
+  .bar { width: 120px; height: 8px; border-radius: 99px; background: #e6e9ee; overflow: hidden; margin-top: 5px; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--ok); border-radius: 99px; transition: width .3s; }
+  /* Step dots under the level name. */
+  .dots { display: flex; flex-wrap: wrap; gap: 5px; margin: -4px 0 14px; }
+  .dot { width: 22px; height: 6px; border-radius: 99px; background: #e6e9ee; border: 0; padding: 0; cursor: pointer; }
+  .dot.done { background: #9fd8b9; }
+  .dot.now { background: var(--brand); }
+  .kind { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+          padding: 2px 8px; border-radius: 99px; margin-left: 8px; vertical-align: middle; }
+  .kind.read { background: #eef0f3; color: #5b6472; }
+  .kind.quiz { background: #fff4dc; color: #8a5a00; }
+  .kind.practice { background: #e3f6ec; color: #0f7a45; }
+  .tools { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .small { font: inherit; font-size: 13px; background: none; border: 1px solid #d6dbe3; border-radius: 7px;
+           padding: 4px 10px; color: var(--muted); cursor: pointer; }
+  .small:hover { border-color: var(--brand); color: var(--brand); }
+  .hint { font-size: 14.5px; color: #3b4552; background: #fff8e6; border: 1px solid #f1dfb0; border-radius: 8px;
+          padding: 7px 10px; margin-top: 6px; display: none; }
+  .hint.show { display: block; }
+
+  /* Wide screens: the page fills the window. The card and the level
+     list use the full height of the window. Text is sized to fit, so
+     there is no need to scroll the reading card. */
+  @media (min-width: 861px) {
+    html, body { height: 100%; }
+    body { display: flex; flex-direction: column; overflow: hidden; }
+    .top { position: static; flex: 0 0 auto; padding: 10px 24px 12px; }
+    .layout {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      height: auto;
+      align-items: stretch;
+      margin: 0 auto;
+      padding: 14px 20px;
+      gap: 16px;
+    }
+    .rail { position: static; height: auto; max-height: 100%; overflow-y: auto; flex-basis: 250px; width: 250px; }
+    .rail .head { padding: 8px 14px; }
+    .lvl { padding: 5px 12px; font-size: 13.5px; }
+    .num { width: 20px; height: 20px; font-size: 11px; }
+    .card { display: flex; flex-direction: column; height: 100%; overflow-y: auto; padding: 20px 28px 0; }
+    .card > * { flex: 0 0 auto; }
+    h1 { font-size: 26px; margin-bottom: 10px; }
+    #body p { margin-bottom: 8px; }
+    pre { margin-bottom: 6px; padding: 10px 12px; line-height: 1.5; }
+    .demo { padding: 10px 12px; margin-bottom: 6px; }
+    .note { margin-bottom: 8px; padding: 8px 12px; }
+    .label { margin-top: 10px; }
+    .work textarea, .work iframe { min-height: 220px; }
+    .work iframe { height: 220px; }
+    .row { margin-top: auto; padding-top: 12px; }
+  }
+  /* Wide desktop: line the header up with the content below it.
+     The header was full width while the content sat in the middle,
+     so the numbers at top right floated far from the card edge. */
+  @media (min-width: 1200px) {
+    .top { padding: 10px max(24px, calc((100vw - 1240px) / 2 + 24px)) 12px; }
+    .stats { gap: 22px; }
+    .layout { max-width: 1240px; gap: 20px; padding: 18px 24px; }
+    .rail { flex-basis: 264px; width: 264px; }
+    .card { padding: 24px 32px 18px; }
+    h1 { font-size: 28px; }
+    h2 { margin-top: 20px; }
+    #body p { margin-bottom: 10px; }
+  }
+  @media (min-width: 861px) and (max-height: 800px) {
+    .top { padding: 8px 24px 10px; }
+    .rail .head { padding: 7px 12px; font-size: 11px; }
+    .lvl { padding: 4px 12px; font-size: 13px; }
+    .num { width: 19px; height: 19px; font-size: 10.5px; }
+    .layout { padding: 10px 16px; gap: 14px; }
+    .rail { flex-basis: 240px; width: 240px; }
+    .card { padding: 16px 24px 12px; }
+    h1 { font-size: 23px; margin-bottom: 8px; }
+    .work textarea, .work iframe { min-height: 190px; }
+    .work iframe { height: 190px; }
+    .goal { margin-bottom: 8px; padding: 8px 12px; }
+    .label { margin: 8px 0 4px; }
+    .work .label { margin-top: 0; }
+    .say { margin-top: 6px; }
+    .row { margin-top: auto; padding-top: 10px; }
+    #body p { margin-bottom: 6px; line-height: 1.5; }
+    pre { margin-bottom: 5px; padding: 8px 10px; line-height: 1.45; }
+    .note { margin-bottom: 6px; padding: 7px 10px; }
+    .demo { padding: 8px 10px; }
+    .try { margin-top: 8px; padding: 8px 10px; }
+  }
+  @media (min-width: 861px) and (max-height: 700px) {
+    .top { padding: 7px 24px 8px; }
+    .brand { font-size: 16px; }
+    .layout { padding: 8px 14px; gap: 12px; }
+    .rail { flex-basis: 230px; width: 230px; }
+    .card { padding: 14px 22px 10px; }
+    h1 { font-size: 21px; margin-bottom: 7px; }
+    .work textarea, .work iframe { min-height: 160px; }
+    .work iframe { height: 160px; }
+    .goal { padding: 6px 10px; font-size: 14.5px; margin-bottom: 6px; }
+    .eyebrow { margin-bottom: 2px; }
+    #body p { margin-bottom: 5px; line-height: 1.42; }
+    #body li { line-height: 1.42; }
+    pre { line-height: 1.4; padding: 7px 9px; font-size: 13px; }
+    .label { margin: 6px 0 3px; }
+    .demo { padding: 7px 9px; line-height: 1.42; }
+    .note { padding: 6px 9px; margin-bottom: 5px; }
+    .try { margin-top: 6px; padding: 7px 9px; }
+    .row { padding-top: 8px; }
+  }
+
+  /* Small widths: the page fills the window, like the wide layout.
+     The top bar stays on one line. The card gets the rest of the
+     height. Text and boxes are smaller, so the button stays
+     on screen with no scrolling. */
+  @media (max-width: 860px) {
+    html, body { height: 100%; }
+    body { display: flex; flex-direction: column; overflow: hidden; font-size: 15.5px; line-height: 1.45; }
+    .top { position: static; flex: 0 0 auto; flex-wrap: nowrap; padding: 8px 14px 9px; gap: 8px 14px; }
+    .brand { font-size: 16px; white-space: nowrap; }
+    .stats { flex: 0 0 auto; gap: 14px; }
+    .stat b { font-size: 14px; white-space: nowrap; }
+    .layout {
+      flex: 1 1 auto; min-height: 0; width: 100%;
+      flex-direction: column; gap: 8px;
+      margin: 0 auto; padding: 8px 12px 10px;
+    }
+    .rail { position: static; max-height: none; overflow: visible; flex: 0 0 auto; width: 100%; border-radius: 10px; }
+    .work { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .work .pane { min-width: 0; }
+    .work textarea, .work iframe { min-height: 150px; height: 150px; }
+    .rail .head { display: none; }
+    #rail { display: flex; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+    .lvl {
+      flex: 0 0 auto;
+      border-bottom: 0;
+      border-right: 1px solid #f1f3f6;
+      padding: 8px 12px;
+      white-space: nowrap;
+      scroll-snap-align: start;
+    }
+    .lvl .nm { max-width: 34vw; }
+    .card {
+      flex: 1 1 auto; min-height: 0; width: 100%;
+      display: flex; flex-direction: column; overflow-y: auto;
+      padding: 14px 16px 0; border-radius: 10px;
+    }
+    .card > * { flex: 0 0 auto; }
+    .eyebrow { margin-bottom: 3px; }
+    h1 { font-size: 22px; line-height: 1.2; margin-bottom: 8px; }
+    p { margin-bottom: 7px; }
+    #body p { margin-bottom: 6px; line-height: 1.45; }
+    #body li { line-height: 1.45; }
+    pre { font-size: 13px; padding: 8px 10px; margin-bottom: 6px; line-height: 1.42; }
+    textarea { font-size: 13px; min-height: 110px; padding: 9px; }
+    iframe { min-height: 150px; }
+    .demo { padding: 8px 10px; margin-bottom: 6px; line-height: 1.45; }
+    .demo h1 { font-size: 20px; margin-bottom: 6px; }
+    .note { padding: 7px 10px; margin-bottom: 7px; }
+    .goal { padding: 8px 12px; margin-bottom: 8px; font-size: 15px; }
+    .label { margin: 8px 0 4px; }
+    .work .label { margin-top: 0; }
+    .try { margin-top: 8px; padding: 8px 10px; }
+    .say { margin-top: 6px; min-height: 20px; }
+    .qtext { font-size: 17px; margin-bottom: 8px; }
+    .fill { font-size: 17px; margin-bottom: 8px; }
+    .opt { padding: 8px 12px; }
+    .opts { gap: 6px; }
+    .row { gap: 8px; margin-top: auto; padding-top: 8px; }
+    .row .btn { flex: 1 1 auto; min-height: 42px; padding: 8px 14px; }
+  }
+  /* Very narrow screens: stack the practice boxes, make them short. */
+  @media (max-width: 559px) {
+    .work { grid-template-columns: 1fr; gap: 8px; }
+    .work textarea, .work iframe { min-height: 105px; height: 105px; }
+    iframe { min-height: 105px; }
+    .card { padding: 12px 12px 10px; }
+    h1 { font-size: 20px; }
+  }
+  /* Short windows at small widths: smaller again, so all steps fit. */
+  @media (max-width: 860px) and (max-height: 700px) {
+    .top { padding: 6px 12px 7px; }
+    .layout { padding: 6px 10px 8px; gap: 6px; }
+    .lvl { padding: 6px 10px; font-size: 13.5px; }
+    .card { padding: 11px 14px 9px; }
+    h1 { font-size: 19px; margin-bottom: 6px; }
+    #body p { margin-bottom: 4px; line-height: 1.38; }
+    #body li { line-height: 1.38; }
+    pre { padding: 6px 8px; margin-bottom: 5px; line-height: 1.36; font-size: 12.5px; }
+    .demo { padding: 6px 8px; margin-bottom: 5px; line-height: 1.38; }
+    .note { padding: 6px 9px; margin-bottom: 5px; }
+    .goal { padding: 6px 10px; margin-bottom: 6px; font-size: 14px; }
+    .label { margin: 6px 0 3px; }
+    .try { margin-top: 6px; padding: 6px 9px; }
+    .work textarea, .work iframe { min-height: 128px; height: 128px; }
+    .row { padding-top: 6px; }
+    .row .btn { min-height: 38px; }
+    .say { margin-top: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">Learn <span>HTML</span></div>
+  <div class="stats">
+    <div class="stat"><span>Level</span><b><span id="lvlNum">1</span> of <span id="lvlTotal">17</span></b></div>
+    <div class="stat"><span>Progress</span><b id="pct">0%</b><div class="bar" aria-hidden="true"><i id="barFill"></i></div></div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="rail" aria-label="Levels">
+    <div class="head">Levels</div>
+    <div id="rail"></div>
+  </nav>
+  <main class="card" id="stage"></main>
+</div>
+<!-- Lesson texts. Plain words. Short lines. -->
+
+<template id="w0a">
+  <p><b>Welcome.</b></p>
+  <p>This course teaches you HTML step by step.</p>
+  <p>HTML is the language that makes web pages.</p>
+  <p>Read each step. Try the examples. Then continue.</p>
+  <div class="note">Press <b>Continue</b> to start.</div>
+<div class="try"><b>Example:</b> You will write code like <code>&lt;p&gt;Hello&lt;/p&gt;</code>.</div>
+</template>
+
+<template id="w0b">
+  <p><b>HTML</b> stands for <b>Hyper Text Markup Language</b>.</p>
+  <p><b>Hyper Text</b> means text that can link to other text.</p>
+  <p><b>Markup</b> means you add labels to content. The labels tell the browser what the content is.</p>
+  <p><b>Language</b> means it follows rules that a computer can read.</p>
+  <div class="try"><b>Example:</b> Like this label: <code>&lt;p&gt;Hi&lt;/p&gt;</code> tells the browser “this is a paragraph.”</div>
+</template>
+
+<template id="w0c">
+  <p>HTML is used to make web pages.</p>
+  <p>Every website you visit uses HTML.</p>
+  <p>Google, YouTube, and W3Schools.com all use HTML.</p>
+  <div class="note">You will use HTML to make your own web page.</div>
+<div class="try"><b>Example:</b> Google home page, YouTube page - all use HTML.</div>
+</template>
+
+<template id="w0d">
+  <p>HTML works with <b>tags</b>.</p>
+  <p>A tag is a name inside <code>&lt;</code> and <code>&gt;</code>.</p>
+  <p>Tags tell the browser what the content is.</p>
+  <pre><code>&lt;h1&gt;</code> says: this is a heading.
+<code>&lt;p&gt;</code> says: this is a paragraph.</pre>
+</template>
+
+<template id="w0e">
+  <p>A web browser reads HTML tags and shows the result on the screen.</p>
+  <p>Chrome, Safari, and Edge are browsers.</p>
+  <p>You do not see the tags on the page. You see only the content they describe.</p>
+<div class="try"><b>Example:</b> You see words. You do not see tags.</div>
+</template>
+
+<template id="w0f">
+  <p>For example, the <code>&lt;p&gt;</code> tag defines a paragraph.</p>
+  <p>If you write this in your code, the browser shows simple words:</p>
+  <pre><code>&lt;p&gt;Hello World!&lt;/p&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><p>Hello World!</p></div>
+</template>
+
+<template id="w0g">
+  <p>Good code is clean code.</p>
+  <p>Clean code is easy to read. You can fix it fast. Other people can read it too.</p>
+  <p>Here are four good habits:</p>
+  <ul>
+    <li><b>Close each tag.</b> Open a tag. Put words in it. Close it.</li>
+    <li><b>Use small letters.</b> Write <code>&lt;p&gt;</code>, not <code>&lt;P&gt;</code>.</li>
+    <li><b>Put each big box on its own line.</b> Boxes like <code>p</code>, <code>h1</code> and <code>li</code> start on a new line. Small tags like <code>b</code> can stay inside the line.</li>
+    <li><b>Put a space between the tag name and its settings.</b> Write <code>&lt;img src="sun.png"&gt;</code>, not <code>&lt;imgsrc="sun.png"&gt;</code>.</li>
+  </ul>
+  <div class="note">Small steps make clean code. Do these habits each time.</div>
+<div class="try"><b>Example:</b> Clean: &lt;p&gt;Hi&lt;/p&gt; on its own line. Not clean: &lt;P&gt;Hi&lt;/P&gt;&lt;P&gt;Bye&lt;/P&gt;.</div>
+</template>
+
+<template id="w0h">
+  <div class="label">Not clean</div>
+  <pre><code>&lt;P&gt;Hello&lt;/P&gt;&lt;P&gt;World&lt;/P&gt;</code></pre>
+  <div class="label">Clean</div>
+  <pre><code>&lt;p&gt;Hello&lt;/p&gt;
+&lt;p&gt;World&lt;/p&gt;</code></pre>
+  <p>Clean code uses small letters. Each box starts on its own line. A person can read it fast.</p>
+</template>
+
+<template id="w0i">
+  <p>Indent code with two spaces when a tag is inside another tag.</p>
+  <p>Indent means: start a little to the right.</p>
+  <pre><code>&lt;html&gt;
+  &lt;body&gt;
+    &lt;p&gt;Hello&lt;/p&gt;
+    &lt;p&gt;World&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <p>The indent shows where each box starts and ends.</p>
+</template>
+
+<template id="w0j">
+  <p>Write clear words. Use clear names.</p>
+  <p>Use <code>alt</code> words on every picture. The words say what the picture shows.</p>
+  <p>Save the file with a clear name, like <code>my-page.html</code>.</p>
+  <div class="note">Clear words help you and help other people.</div>
+<div class="try"><b>Example:</b> Save as my-page.html. Write alt="a yellow sun".</div>
+</template>
+
+<template id="t16c">
+  <p><b>How to code clean: a full page.</b></p>
+  <p>Use small letters. Put each box on its own line. Indent inside boxes. Close each tag.</p>
+  <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;My Page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;My Page&lt;/h1&gt;
+    &lt;p&gt;Made by me.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <p>Each line is easy to read. The indent shows the boxes.</p>
+</template>
+
+<template id="t16d">
+  <p><b>Good practices for each page.</b></p>
+  <ul>
+    <li><b>Close each tag.</b> Open it, use it, close it.</li>
+    <li><b>Use small letters</b> for tag names.</li>
+    <li><b>Use one <code>h1</code></b> on a page. It is the main name.</li>
+    <li><b>Write <code>alt</code> on pictures.</b> Say what the picture shows.</li>
+    <li><b>Use clear link words.</b> Write “See my page,” not “Press here.”</li>
+    <li><b>Check the page in a browser.</b> Fix a small error fast.</li>
+  </ul>
+  <div class="note">Keep the page simple. Simple code is clean code.</div>
+  <div class="try"><b>Example:</b> Good page: one h1, clear link words, alt on pictures, check in browser.</div>
+</template>
+
+<template id="t1a">
+  <p>Look at this page. It is on your screen now.</p>
+  <p>A page is only words and pictures. You read it. You press things.</p>
+  <p>HTML is the way we tell the computer what to put on the page.</p>
+  <p>You write small labels called <b>tags</b>. The browser reads them. Then you see the page.</p>
+  <div class="note">People do not see your tags. People see only the page.</div>
+<div class="try"><b>Example:</b> You see words on this page. HTML made those words.</div>
+</template>
+
+<template id="t1b">
+  <p>A tag is a word between two arrows: <code>&lt;</code> and <code>&gt;</code>.</p>
+  <p>This tag says: put words here. It is the letter <code>p</code>.</p>
+  <pre><code>&lt;p&gt;</code></pre>
+  <p>You open the tag. You put your words in. You close the tag.</p>
+  <p>An opening tag, the words, and a closing tag together make a <b>box</b> (its real name is an <b>element</b>).</p>
+  <p>You close it with a small line: <code>&lt;/p&gt;</code></p>
+  <div class="note">The small line <code>/</code> means: stop. The box is closed.</div>
+</template>
+
+<template id="t2a">
+  <p>The tag <code>p</code> makes a box for words.</p>
+  <p><code>p</code> is short for "paragraph". A paragraph is a small group of words, like one thing you say.</p>
+  <pre><code>&lt;p&gt;I like my cat.&lt;/p&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><p>I like my cat.</p></div>
+</template>
+
+<template id="t2b">
+  <p>One page can hold many word boxes.</p>
+  <p>Each box starts on a new line. The computer puts it there for you.</p>
+  <pre><code>&lt;p&gt;I like cake.&lt;/p&gt;
+&lt;p&gt;I like milk.&lt;/p&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><p>I like cake.</p><p>I like milk.</p></div>
+  <div class="note">Write one box. Close it. Then write the next box.</div>
+</template>
+
+<template id="t3a">
+  <p>A page can have one big name at the top. That box is <code>h1</code>.</p>
+  <p><code>h1</code> makes the words big and thick.</p>
+  <pre><code>&lt;h1&gt;My Page&lt;/h1&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><h1>My Page</h1></div>
+  <div class="note">Use <code>h1</code> one time only. It is the name of your page.</div>
+</template>
+
+<template id="t3b">
+  <p>Below the big name you can put smaller names. Those boxes are <code>h2</code>, then <code>h3</code>.</p>
+  <p>Big name first. Small name under it.</p>
+  <pre><code>&lt;h1&gt;My Page&lt;/h1&gt;
+&lt;h2&gt;My Toys&lt;/h2&gt;
+&lt;p&gt;I have a red car.&lt;/p&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><h1>My Page</h1><h2>My Toys</h2><p>I have a red car.</p></div>
+</template>
+
+<template id="t4a">
+  <p>Some words are more important. You can make them thick.</p>
+  <p>Put <code>b</code> around only those words.</p>
+  <p><code>strong</code> looks the same. It also tells the computer: these words are important.</p>
+  <pre><code>&lt;p&gt;I like &lt;b&gt;cake&lt;/b&gt;.&lt;/p&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><p>I like <b>cake</b>.</p></div>
+</template>
+
+<template id="t4b">
+  <p>You can also make words lean to the side. That box is <code>i</code>.</p>
+  <p><code>em</code> looks the same. It also tells the computer: say this word with force.</p>
+  <pre><code>&lt;p&gt;This is &lt;i&gt;very&lt;/i&gt; good.&lt;/p&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><p>This is <i>very</i> good.</p></div>
+  <div class="note">Do not make all the words thick or slanted. Use them a little.</div>
+</template>
+
+<template id="t5a">
+  <p>A list holds many things. The list box is <code>ul</code>.</p>
+  <p>Each thing is an item box: <code>li</code>. The items get a dot.</p>
+  <pre><code>&lt;ul&gt;
+  &lt;li&gt;Milk&lt;/li&gt;
+  &lt;li&gt;Cake&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><ul><li>Milk</li><li>Cake</li></ul></div>
+</template>
+
+<template id="t5b">
+  <p>Some lists must be in order. For that, use <code>ol</code> instead of <code>ul</code>.</p>
+  <p>The items get numbers: 1, 2, 3.</p>
+  <pre><code>&lt;ol&gt;
+  &lt;li&gt;Wash hands&lt;/li&gt;
+  &lt;li&gt;Eat cake&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><ol><li>Wash hands</li><li>Eat cake</li></ol></div>
+  <div class="note">Open the list first. Put the items in. Close the list last.</div>
+</template>
+
+<template id="t6a">
+  <p>The picture box is <code>img</code>.</p>
+  <p>This box does not close. There is no <code>&lt;/img&gt;</code>.</p>
+  <p><code>src</code> holds the name of the picture. <code>width</code> makes it small or big.</p>
+  <pre><code>&lt;img src="sun.png" alt="a sun" width="80"&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><circle cx='60' cy='60' r='50' fill='%23ffd93d'/></svg>" alt="a sun" width="80"></div>
+</template>
+
+<template id="t6b">
+  <p><code>alt</code> holds words about the picture.</p>
+  <p>Some people cannot see. A computer reads these words to them.</p>
+  <p>If the picture is lost, the words show in its place.</p>
+  <pre><code>&lt;img src="cat.png" alt="a small black cat"&gt;</code></pre>
+  <div class="note">Always write <code>alt</code>. Say what the picture shows.</div>
+
+</template>
+
+<template id="t7a">
+  <p>A link takes you to another page. You press it. You go there.</p>
+  <p>The link box is <code>a</code>. <code>href</code> holds the address of the other page.</p>
+  <pre><code>&lt;a href="https://example.com"&gt;Go to Example&lt;/a&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><a href="https://example.com">Go to Example</a></div>
+</template>
+
+<template id="t7b">
+  <p>The words between <code>&lt;a&gt;</code> and <code>&lt;/a&gt;</code> are the words you press.</p>
+  <p>A link can sit inside a word box too.</p>
+  <pre><code>&lt;p&gt;See my &lt;a href="https://example.com"&gt;cool page&lt;/a&gt;.&lt;/p&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><p>See my <a href="https://example.com">cool page</a>.</p></div>
+  <div class="note">Pick clear words. "Press here" is weak. "See my page" is clear.</div>
+</template>
+
+<template id="t8a">
+  <p>Every real page has three big boxes: <code>html</code>, <code>head</code> and <code>body</code>.</p>
+  <p><code>head</code> holds facts about the page. People do not see them.</p>
+  <p>Inside the head, <code>title</code> holds the words for the tab at the top of the browser.</p>
+  <pre><code>&lt;head&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+
+</template>
+
+<template id="t8b">
+  <p><code>body</code> holds what people see: words, pictures, lists, links.</p>
+  <p>All of it sits inside <code>html</code>.</p>
+  <pre><code>&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;My Page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello&lt;/h1&gt;
+    &lt;p&gt;I am 5.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <div class="note">Head at the top. Body after it. That order never changes.</div>
+
+</template>
+
+<template id="t9a">
+  <p>Sometimes you want a new line, but you do not want a new box.</p>
+  <p>Then you use <code>br</code>. It is one small tag with no closing part.</p>
+  <pre><code>&lt;p&gt;Line one&lt;br&gt;Line two&lt;/p&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><p>Line one<br>Line two</p></div>
+</template>
+
+<template id="t9b">
+  <p><code>hr</code> draws a line across the page. It helps to split two parts.</p>
+  <p>A comment is a note for you. The computer skips it. People do not see it.</p>
+  <pre><code>&lt;p&gt;Top part&lt;/p&gt;
+&lt;hr&gt;
+&lt;!-- this is a note for me --&gt;
+&lt;p&gt;Bottom part&lt;/p&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><p>Top part</p><hr><p>Bottom part</p></div>
+</template>
+
+<template id="t10a">
+  <p>A table holds facts in rows and columns. The big box is <code>table</code>.</p>
+  <p><code>tr</code> is one row. <code>td</code> is one cell in the row.</p>
+  <pre><code>&lt;table&gt;
+  &lt;tr&gt;&lt;td&gt;Ann&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Sam&lt;/td&gt;&lt;td&gt;6&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+
+</template>
+
+<template id="t10b">
+  <p>The first row can hold names for the columns. Use <code>th</code> for those cells.</p>
+  <p>The words come out thick and in the middle.</p>
+  <pre><code>&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Age&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Ann&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><table><tr><th>Name</th><th>Age</th></tr><tr><td>Ann</td><td>5</td></tr></table></div>
+</template>
+
+<template id="t11a">
+  <p>A form asks the person to write something. The big box is <code>form</code>.</p>
+  <p><code>label</code> says what to write. <code>input</code> is the place to write.</p>
+  <p><code>button</code> sends the answer.</p>
+  <pre><code>&lt;form&gt;
+  &lt;label for="name"&gt;Your name&lt;/label&gt;
+  &lt;input type="text" id="name"&gt;
+  &lt;button&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+  <div class="note"><code>for</code> and <code>id</code> use the same word. That links the label to its box.</div>
+
+</template>
+
+<template id="t11b">
+  <p><code>type</code> says what kind of answer goes in the box.</p>
+  <p><code>text</code> is words. <code>email</code> checks for an address. <code>password</code> hides the letters.</p>
+  <pre><code>&lt;input type="email"&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><form onsubmit="event.preventDefault(); this.querySelector('.sent').textContent = 'Good! That looks like an email.';"><label for="demoMail">Your email</label><br><input type="email" id="demoMail" required> <button>Send</button> <span class="sent" style="color:#0f7a45;font-weight:600"></span></form></div>
+  <div class="note">Try it. Write words that are not an email. Then press Send.</div>
+</template>
+
+<template id="t12a">
+  <p>Some answers are choices. <code>checkbox</code> lets you pick many.</p>
+  <p><code>radio</code> lets you pick only one.</p>
+  <pre><code>&lt;input type="checkbox"&gt; Cake
+&lt;input type="checkbox"&gt; Milk
+&lt;input type="radio" name="pick"&gt; Yes
+&lt;input type="radio" name="pick"&gt; No</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><input type="checkbox"> Cake <input type="checkbox"> Milk<br><input type="radio" name="pick"> Yes <input type="radio" name="pick"> No</div>
+</template>
+
+<template id="t12b">
+  <p>A <code>select</code> box opens a list. Each thing in the list is an <code>option</code>.</p>
+  <p>For a long answer, use <code>textarea</code>. It is a big box with many lines.</p>
+  <pre><code>&lt;select&gt;
+  &lt;option&gt;Red&lt;/option&gt;
+  &lt;option&gt;Blue&lt;/option&gt;
+&lt;/select&gt;
+&lt;textarea&gt;&lt;/textarea&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><select><option>Red</option><option>Blue</option></select><br><textarea rows="2"></textarea></div>
+</template>
+
+<template id="t13a">
+  <p>You can put sound on a page. The box is <code>audio</code>.</p>
+  <p><code>controls</code> shows a play button. Without it, nothing shows on the page, so people cannot press play.</p>
+  <pre><code>&lt;audio controls src="song.mp3"&gt;&lt;/audio&gt;</code></pre>
+  <div class="note"><code>src="song.mp3"</code> means: the file is in the same folder as your page. You can also write a full web address.</div>
+
+</template>
+
+<template id="t13b">
+  <p>For a moving picture, use <code>video</code>. It has a closing part.</p>
+  <p><code>controls</code> gives play and pause. <code>width</code> sets the size.</p>
+  <pre><code>&lt;video controls width="320" src="film.mp4"&gt;&lt;/video&gt;</code></pre>
+  <div class="note">Words between <code>&lt;video&gt;</code> and <code>&lt;/video&gt;</code> show only in very old browsers that cannot play video.</div>
+
+</template>
+
+<template id="t14a">
+  <p>You can change how a box looks. You add <code>style</code> inside the opening tag.</p>
+  <p><code>color</code> is the letter colour. <code>background</code> is the colour behind.</p>
+  <p><code>font-size</code> makes the letters big or small.</p>
+  <pre><code>&lt;p style="color: red; font-size: 24px"&gt;Red words&lt;/p&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><p style="color: red; font-size: 24px">Red words</p></div>
+</template>
+
+<template id="t14b">
+  <p>A <code>style</code> goes in one tag. It works on that box only.</p>
+  <p>You can put two rules in one style. Split them with a small line: <code>;</code></p>
+  <pre><code>&lt;p style="background: #ffee99; padding: 8px"&gt;A note&lt;/p&gt;</code></pre>
+  <div class="label">The page shows this</div>
+  <div class="demo"><p style="background: #ffee99; padding: 8px">A note</p></div>
+  <div class="note">Write the rule, then a colon <code>:</code>, then the value.</div>
+</template>
+
+<template id="t15a">
+  <p>A real page has parts. Each part has its own box.</p>
+  <p><code>header</code> is the top. <code>nav</code> holds the links. <code>main</code> is the middle. <code>footer</code> is the bottom.</p>
+  <p><code>section</code> is one part inside the middle.</p>
+  <pre><code>&lt;header&gt;&lt;h1&gt;My Site&lt;/h1&gt;&lt;/header&gt;
+&lt;nav&gt;&lt;a href="a.html"&gt;Home&lt;/a&gt;&lt;/nav&gt;
+&lt;main&gt;&lt;p&gt;Words here.&lt;/p&gt;&lt;/main&gt;
+&lt;footer&gt;&lt;p&gt;By me.&lt;/p&gt;&lt;/footer&gt;</code></pre>
+
+</template>
+
+<template id="t15b">
+  <p>Why use these boxes? Two good reasons.</p>
+  <p>One: people find things fast. Two: a computer can read the page and say what each part is.</p>
+  <pre><code>&lt;main&gt;
+  &lt;section&gt;
+    &lt;h2&gt;My Toys&lt;/h2&gt;
+    &lt;p&gt;I have a red car.&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+  <div class="note">A page without these boxes still works. It is just harder to read.</div>
+
+</template>
+
+<template id="t16a">
+  <p>Two small tags help every page. They both sit in the head.</p>
+  <p><code>meta charset="utf-8"</code> keeps letters like &eacute; and &#234; right.</p>
+  <p><code>meta name="viewport" content="width=device-width"</code> fits the page to a phone.</p>
+  <pre><code>&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre>
+
+</template>
+
+<template id="t16b">
+  <p>Now you know the main parts of HTML. These four habits keep your page strong.</p>
+  <p>Close every box you open. Write <code>alt</code> on every picture. Check your page in a browser. Keep it simple.</p>
+  <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;My Page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;My Page&lt;/h1&gt;
+    &lt;p&gt;Made by me.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <div class="note">This is a full, real page. You can build it now.</div>
+
+</template>
+
+<script>
+var SUN = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><circle cx='60' cy='60' r='50' fill='%23ffd93d'/></svg>";
+
+var levels = [
+  {
+    name: "What is HTML?",
+    steps: [
+      { read: "w0a" },
+      { read: "w0b" },
+      { quiz: {
+          q: "What does HTML stand for?",
+          options: [
+            { t: "High Tech Media Language", ok: false },
+            { t: "Hyper Text Markup Language", ok: true }
+          ],
+          yes: "Yes! HTML means <b>Hyper Text Markup Language</b>.",
+          no: "Not this one. <b>Hyper Text</b> means text that can link to other text. Look at the words again."
+      } },
+      { fill: {
+          q: "Complete the sentence:",
+          before: "<span>HTML = Hyper Text</span>",
+          after: "<span>Language.</span>",
+          answer: "Markup",
+          yes: "Yes! HTML is Hyper Text <b>Markup</b> Language.",
+          no: "Not this word. HTML = Hyper Text ______ Language."
+      } },
+      { read: "w0c" },
+      { quiz: {
+          q: "What is HTML used for?",
+          options: [
+            { t: "Making web pages", ok: true },
+            { t: "Sending emails", ok: false },
+            { t: "Playing music", ok: false },
+            { t: "Editing photos", ok: false }
+          ],
+          yes: "Yes! HTML is used to make web pages.",
+          no: "Not this one. HTML makes web pages, like the pages you visit."
+      } },
+      { read: "w0d" },
+      { fill: {
+          q: "Complete the sentence:",
+          before: "<span>HTML uses</span>",
+          after: "<span>to describe a page.</span>",
+          answer: "tags",
+          yes: "Yes! HTML uses <b>tags</b> to describe a page.",
+          no: "Not this word. HTML uses ______ to describe a page."
+      } },
+      { read: "w0e" },
+      { read: "w0f" },
+      { read: "w0g" },
+      { read: "w0h" },
+      { quiz: {
+          q: "Which code is clean?",
+          options: [
+            { t: "&lt;P&gt;Hello&lt;/P&gt;&lt;P&gt;World&lt;/P&gt;", ok: false },
+            { t: "&lt;p&gt;Hello&lt;/p&gt;\n&lt;p&gt;World&lt;/p&gt;", ok: true }
+          ],
+          yes: "Yes! Small letters. Each box on its own line. Each tag closed.",
+          no: "Not this one. Clean code uses small letters. Each box starts on its own line."
+      } },
+      { read: "w0i" },
+      { fill: {
+          q: "Complete the sentence:",
+          before: "<span>Clean code is easy to</span>",
+          after: "<span>.</span>",
+          answer: "read",
+          yes: "Yes! Clean code is easy to <b>read</b>.",
+          no: "Not this word. Clean code is easy to _______."
+      } },
+      { read: "w0j" },
+      { quiz: {
+          q: "What will the browser show?",
+          code: "&lt;p&gt;Hello World!&lt;/p&gt;",
+          options: [
+            { t: "Hello World!", ok: true },
+            { t: "&lt;p&gt;Hello World!&lt;/p&gt;", ok: false }
+          ],
+          yes: "Yes! The browser shows <b>Hello World!</b>. You do not see the tags.",
+          no: "Look again. The browser reads the tags. It shows only the words inside them."
+      } },
+      { practice: {
+          goal: "Write <code>&lt;p&gt;</code>, your words, and <code>&lt;/p&gt;</code>. Then press the button. Your words show on the page.",
+          start: "<p>Hello World!</p>",
+          test: function (v) { return /<p>[^<]*\S[\s\S]*?<\/p>/i.test(v); },
+          yes: "Yes! The browser shows your words. You do not see the tags.",
+          no: "Not yet. Write <p>, then your words, then </p>."
+      } }
+    ]
+  },
+  {
+    name: "A Page on Your Screen",
+    steps: [
+      { read: "t1a" },
+      { practice: {
+          goal: "Type any words you like. Then press the button. Your words show on the page below.",
+          start: "type your words here",
+          test: function (v) { return v.trim().length >= 4; },
+          yes: "Yes! Your words are on the page."
+      } },
+      { read: "t1b" },
+      { practice: {
+          goal: "Put your words inside a box. Open it with <code>&lt;p&gt;</code>. Close it with <code>&lt;/p&gt;</code>.",
+          start: "your words here",
+          test: function (v) { return /<p>[^<]*[a-zA-Z]{2,}[^<]*<\/p>/i.test(v); },
+          yes: "Yes! Now your words sit in a box.",
+          no: "Not yet. Write <p>, then your words, then </p>."
+      } }
+    ]
+  },
+  {
+    name: "The Words Box",
+    steps: [
+      { read: "t2a" },
+      { practice: {
+          goal: "Write one <code>p</code> box about you. Say one thing you like.",
+          start: "<p>type your words here</p>",
+          test: function (v) { return /<p>[^<]{3,}<\/p>/i.test(v); },
+          yes: "Yes! A clean word box.",
+          no: "Not yet. Use <p> at the start, your words, then </p> at the end."
+      } },
+      { read: "t2b" },
+      { practice: {
+          goal: "Make two <code>p</code> boxes. Put one thing in each box.",
+          start: "<p>I like ...</p>",
+          test: function (v) { return (v.match(/<p>[^<]*[a-zA-Z]{2,}[^<]*<\/p>/gi) || []).length >= 2; },
+          yes: "Yes! Two boxes, two lines.",
+          no: "Not yet. You need two boxes. Each one starts with <p> and ends with </p>."
+      } }
+    ]
+  },
+  {
+    name: "Big Names",
+    steps: [
+      { read: "t3a" },
+      { practice: {
+          goal: "Write a big name for your page. Use <code>&lt;h1&gt;</code> and <code>&lt;/h1&gt;</code>.",
+          start: "<h1>my page name</h1>",
+          test: function (v) { return /<h1>[^<]{2,}<\/h1>/i.test(v); },
+          yes: "Yes! A big name at the top.",
+          no: "Not yet. Use <h1> at the start and </h1> at the end."
+      } },
+      { read: "t3b" },
+      { practice: {
+          goal: "Put one <code>h1</code> name. Then put one smaller <code>h2</code> name under it.",
+          start: "<h1>My Page</h1>",
+          test: function (v) { return /<h1>[^<]{2,}<\/h1>/i.test(v) && /<h2>[^<]{2,}<\/h2>/i.test(v); },
+          yes: "Yes! Big name, small name.",
+          no: "Not yet. Add an h2 box under the h1 box."
+      } }
+    ]
+  },
+  {
+    name: "Thick and Slanted Words",
+    steps: [
+      { read: "t4a" },
+      { practice: {
+          goal: "Make one word thick. Put <code>&lt;b&gt;</code> before it and <code>&lt;/b&gt;</code> after it.",
+          start: "<p>I like <b>your word</b>.</p>",
+          test: function (v) { return /<b>[^<]{2,}<\/b>/i.test(v) || /<strong>[^<]{2,}<\/strong>/i.test(v); },
+          yes: "Yes! That word is thick now.",
+          no: "Not yet. Put <b> and </b> around one word."
+      } },
+      { read: "t4b" },
+      { practice: {
+          goal: "Make one word lean to the side. Use <code>&lt;i&gt;</code> and <code>&lt;/i&gt;</code>.",
+          start: "<p>This is very good.</p>",
+          test: function (v) { return /<i>[^<]{2,}<\/i>/i.test(v) || /<em>[^<]{2,}<\/em>/i.test(v); },
+          yes: "Yes! A slanted word.",
+          no: "Not yet. Put <i> and </i> around one word."
+      } }
+    ]
+  },
+  {
+    name: "Lists",
+    steps: [
+      { read: "t5a" },
+      { practice: {
+          goal: "Make a list of three things with dots. Use <code>&lt;ul&gt;</code> and three <code>&lt;li&gt;</code> boxes.",
+          start: "<ul>\n  <li>one</li>\n  <li>two</li>\n</ul>",
+          test: function (v) { return /<ul>/i.test(v) && (v.match(/<li>/gi) || []).length >= 3; },
+          yes: "Yes! A list with dots.",
+          no: "Not yet. Open with ul. Add three li boxes. Close with </ul>."
+      } },
+      { read: "t5b" },
+      { practice: {
+          goal: "Make a list with numbers. Use <code>&lt;ol&gt;</code> and two <code>&lt;li&gt;</code> boxes.",
+          start: "<p>my list goes here</p>",
+          test: function (v) { return /<ol>[\s\S]*<\/ol>/i.test(v) && (v.match(/<li>[^<]+<\/li>/gi) || []).length >= 2; },
+          yes: "Yes! A numbered list.",
+          no: "Not yet. Write ol, then two li boxes, then close ol."
+      } }
+    ]
+  },
+  {
+    name: "A Picture",
+    steps: [
+      { read: "t6a" },
+      { practice: {
+          goal: "The sun is small. Change <code>width=\"120\"</code> to <code>width=\"200\"</code>. The sun gets big.",
+          start: '<img src="' + SUN + '" alt="a sun" width="120">',
+          test: function (v) { return /<img[^>]*src\s*=/.test(v) && /width\s*=\s*"?200"?/.test(v); },
+          yes: "Yes! A big sun.",
+          no: "Not yet. Change the number in width to 200."
+      } },
+      { read: "t6b" },
+      { practice: {
+          goal: "Change the <code>alt</code> words to: <code>a yellow sun</code>.",
+          start: '<img src="' + SUN + '" alt="a sun" width="120">',
+          test: function (v) { return /alt\s*=\s*"a yellow sun"/i.test(v); },
+          yes: "Yes! Good words for the picture.",
+          no: 'Not yet. Write alt="a yellow sun" and keep the rest the same.'
+      } }
+    ]
+  },
+  {
+    name: "A Link",
+    steps: [
+      { read: "t7a" },
+      { practice: {
+          goal: "Make a link. Use <code>&lt;a href=\"...\"&gt;</code> and your own words.",
+          start: '<a href="https://example.com">press me</a>',
+          test: function (v) { return /<a[^>]*href\s*=\s*"[^"]+"/i.test(v); },
+          yes: "Yes! A link you can press.",
+          no: 'Not yet. Write <a href="https://example.com">your words</a>.'
+      } },
+      { read: "t7b" },
+      { practice: {
+          goal: "Put a link inside a <code>p</code> box. Write clear words for the link.",
+          start: '<p>See my <a href="https://example.com">cool page</a>.</p>',
+          test: function (v) { return /<p>[^<]*<a[^>]*href/i.test(v); },
+          yes: "Yes! A link inside your words.",
+          no: "Not yet. Keep the p box. Put the a box inside it."
+      } }
+    ]
+  },
+  {
+    name: "The Whole Page",
+    steps: [
+      { read: "t8a" },
+      { practice: {
+          goal: "Write the three big boxes. Inside them, put a <code>title</code> with your words.",
+          start: "<html>\n  <head>\n  </head>\n  <body>\n  </body>\n</html>",
+          test: function (v) { return /<html[\s\S]*<head[\s\S]*<title>[^<]{2,}<\/title>[\s\S]*<\/head>[\s\S]*<body[\s\S]*<\/body>[\s\S]*<\/html>/i.test(v); },
+          yes: "Yes! A real page with a head and a body.",
+          no: "Not yet. You need html, then head with title, then body."
+      } },
+      { read: "t8b" },
+      { practice: {
+          goal: "Put a <code>p</code> box inside the <code>body</code>. That is the part people see.",
+          start: "<html>\n  <head>\n    <title>My Page</title>\n  </head>\n  <body>\n  </body>\n</html>",
+          test: function (v) { return /<body[\s\S]*<p>[^<]{3,}<\/p>[\s\S]*<\/body>/i.test(v); },
+          yes: "Yes! Words in the body. Now people can see them.",
+          no: "Not yet. Put the p box between <body> and </body>."
+      } }
+    ]
+  },
+  {
+    name: "Breaks and Notes",
+    steps: [
+      { read: "t9a" },
+      { practice: {
+          goal: "Write two lines inside one <code>p</code> box. Put <code>&lt;br&gt;</code> between them.",
+          start: "<p>line one and line two</p>",
+          test: function (v) { return /<br\s*\/?>/i.test(v) && /<p>[\s\S]*<\/p>/i.test(v); },
+          yes: "Yes! Two lines, one box.",
+          no: "Not yet. Put <br> where you want the line to break."
+      } },
+      { read: "t9b" },
+      { practice: {
+          goal: "Write a note for yourself with <code>&lt;!-- --&gt;</code>. Then draw a line with <code>&lt;hr&gt;</code>.",
+          start: "<p>top</p>\n<p>bottom</p>",
+          test: function (v) { return /<hr\s*\/?>/i.test(v) && /<!--[\s\S]*-->/i.test(v); },
+          yes: "Yes! A note only you can see, and a line.",
+          no: "Not yet. Write <!-- my note --> and <hr> between the boxes."
+      } }
+    ]
+  },
+  {
+    name: "A Table",
+    steps: [
+      { read: "t10a" },
+      { practice: {
+          goal: "Make a table with two rows. Put two cells in each row.",
+          start: "<table>\n  <tr><td>one</td></tr>\n</table>",
+          test: function (v) { return /<table[\s\S]*<\/table>/i.test(v) && (v.match(/<tr>/gi) || []).length >= 2 && (v.match(/<td>/gi) || []).length >= 4; },
+          yes: "Yes! Two rows, four cells.",
+          no: "Not yet. Add a second tr. Put two td boxes in each tr."
+      } },
+      { read: "t10b" },
+      { practice: {
+          goal: "Add a name row at the top. Use <code>&lt;th&gt;</code> for the names of the columns.",
+          start: "<table>\n  <tr><td>Ann</td><td>5</td></tr>\n</table>",
+          test: function (v) { return /<th>[^<]{2,}<\/th>/i.test(v) && (v.match(/<th>/gi) || []).length >= 2; },
+          yes: "Yes! Names on top of the columns.",
+          no: "Not yet. Add a first row with two th boxes."
+      } }
+    ]
+  },
+  {
+    name: "A Form",
+    steps: [
+      { read: "t11a" },
+      { practice: {
+          goal: "Make a small form. Put a <code>label</code>, an <code>input</code> and a <code>button</code> inside it.",
+          start: "<form>\n</form>",
+          test: function (v) { return /<form[\s\S]*<label[\s\S]*<input[\s\S]*<button/i.test(v); },
+          yes: "Yes! A form with a name box and a send button.",
+          no: "Not yet. Inside the form, write label, then input, then button."
+      } },
+      { read: "t11b" },
+      { practice: {
+          goal: "Make an email box. Use <code>type=\"email\"</code>.",
+          start: '<input type="text">',
+          test: function (v) { return /type\s*=\s*"email"/i.test(v); },
+          yes: "Yes! The browser will check the address.",
+          no: 'Not yet. Write type="email".'
+      } }
+    ]
+  },
+  {
+    name: "Ways to Answer",
+    steps: [
+      { read: "t12a" },
+      { practice: {
+          goal: "Make two tick boxes with <code>type=\"checkbox\"</code>. Write a word after each one.",
+          start: '<input type="text">',
+          test: function (v) { return (v.match(/type\s*=\s*"checkbox"/gi) || []).length >= 2; },
+          yes: "Yes! You can pick many now.",
+          no: 'Not yet. Use two inputs with type="checkbox".'
+      } },
+      { read: "t12b" },
+      { practice: {
+          goal: "Make a pick list with <code>&lt;select&gt;</code>. Put two <code>&lt;option&gt;</code> boxes in it.",
+          start: "<p>my list goes here</p>",
+          test: function (v) { return /<select[\s\S]*<option[^<]*[\s\S]*<option/i.test(v) && /<\/select>/i.test(v); },
+          yes: "Yes! A list you pick from.",
+          no: "Not yet. Write select, two option boxes, then close select."
+      } }
+    ]
+  },
+  {
+    name: "Sound and Video",
+    steps: [
+      { read: "t13a" },
+      { practice: {
+          goal: "Add a sound box. Use <code>&lt;audio&gt;</code> and put <code>controls</code> in it.",
+          start: "<p>my sound goes here</p>",
+          test: function (v) { return /<audio[^>]*controls/i.test(v) && /<\/audio>/i.test(v); },
+          yes: "Yes! Now people can press play.",
+          no: "Not yet. Write <audio controls src=\"song.mp3\"></audio>."
+      } },
+      { read: "t13b" },
+      { practice: {
+          goal: "Add a video box with <code>controls</code> and a <code>width</code>.",
+          start: "<p>my video goes here</p>",
+          test: function (v) { return /<video[^>]*controls/i.test(v) && /<video[^>]*width/i.test(v) && /<\/video>/i.test(v); },
+          yes: "Yes! A video box with a play button.",
+          no: "Not yet. Write video with controls and width=\"320\"."
+      } }
+    ]
+  },
+  {
+    name: "Colour and Size",
+    steps: [
+      { read: "t14a" },
+      { practice: {
+          goal: "Make the words in a <code>p</code> box red. Use <code>style=\"color: red\"</code>.",
+          start: "<p>my words</p>",
+          test: function (v) { return /<p[^>]*style\s*=\s*"[^"]*color\s*:/i.test(v); },
+          yes: "Yes! Red words.",
+          no: 'Not yet. Write <p style="color: red">your words</p>.'
+      } },
+      { read: "t14b" },
+      { practice: {
+          goal: "Give one box a colour behind the words, and make the letters bigger.",
+          start: "<p>my note</p>",
+          test: function (v) { return /style\s*=\s*"[^"]*background\s*:/i.test(v) && /style\s*=\s*"[^"]*font-size\s*:/i.test(v); },
+          yes: "Yes! A note with a colour and bigger words.",
+          no: 'Not yet. Put background and font-size in one style.'
+      } }
+    ]
+  },
+  {
+    name: "Parts of a Page",
+    steps: [
+      { read: "t15a" },
+      { practice: {
+          goal: "Make the top, the middle and the bottom. Use <code>header</code>, <code>main</code> and <code>footer</code>.",
+          start: "<p>my page</p>",
+          test: function (v) { return /<header[\s\S]*<\/header>[\s\S]*<main[\s\S]*<\/main>[\s\S]*<footer[\s\S]*<\/footer>/i.test(v); },
+          yes: "Yes! Top, middle, bottom.",
+          no: "Not yet. Write header, then main, then footer. Close each one."
+      } },
+      { read: "t15b" },
+      { practice: {
+          goal: "Make a <code>nav</code> box with two links inside it.",
+          start: '<p><a href="a.html">Home</a></p>',
+          test: function (v) { return /<nav[\s\S]*<\/nav>/i.test(v) && (v.match(/<a[^>]*href/gi) || []).length >= 2; },
+          yes: "Yes! A menu for your page.",
+          no: "Not yet. Put two a boxes inside a nav box."
+      } }
+    ]
+  },
+  {
+    name: "Good Habits",
+    steps: [
+      { read: "t16a" },
+      { read: "t16c" },
+      { read: "t16d" },
+      { practice: {
+          goal: "Make clean code. Use small letters. Put <code>&lt;p&gt;</code> on its own line. Add two spaces before it, inside <code>body</code>. Tip: the Tab key adds two spaces.",
+          start: "<body><P>Hello</P></body>",
+          test: function (v) { var lines = v.split("\n"); return /<p>[^<]*\S[\s\S]*?<\/p>/i.test(v) && !/<P|\/P>/.test(v) && /<body>\s*\n\s{2,}<p>/i.test(v) && lines.filter(function (x) { return /<p>/.test(x); }).some(function (x) { return (x.match(/<p>/g) || []).length === 1; }); },
+          yes: "Yes! Small letters. Own line. Indent inside the body.",
+          no: "Not yet. Use small <p>. Put body, then a new line, then two spaces and p. Close p."
+      } },
+      { read: "t16b" },
+      { practice: {
+          goal: "Build your last clean page. Use small letters. Put each box on its own line. Indent inside <code>body</code>. Add <code>h1</code>, <code>p</code>, and one picture or one list.",
+          start: "<body>\n  <h1>My Page</h1>\n</body>",
+          test: function (v) { return /<h1[\s\S]*<p[\s\S]*(<img|<ul|<ol)/i.test(v) && !/<H1|<P>/.test(v) && /<body>\s*\n/i.test(v); },
+          yes: "Yes! Clean page with h1, p, and a picture or list.",
+          no: "Not yet. Use small letters. Put each tag on its own line. Add h1, p, then a picture or list inside body."
+      } }
+    ]
+  }
+];
+
+var KEY = "html-adventure-v8";
+var DKEY = "html-adventure-drafts-v3";
+var PKEY = "html-adventure-place-v1";
+var passed = {};
+try { passed = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { passed = {}; }
+var drafts = {};
+try { drafts = JSON.parse(localStorage.getItem(DKEY)) || {}; } catch (e) { drafts = {}; }
+
+var L = 0, S = 0;
+/* Come back to the same step after a reload. */
+try {
+  var place = JSON.parse(localStorage.getItem(PKEY));
+  if (place && levels[place.L] && levels[place.L].steps[place.S]) { L = place.L; S = place.S; }
+} catch (e) {}
+function savePlace() { try { localStorage.setItem(PKEY, JSON.stringify({ L: L, S: S })); } catch (e) {} }
+function levelDone(i) {
+  return levels[i].steps.every(function (st, j) { return isPass(i + "." + j); });
+}
+function countDone() {
+  var all = 0, done = 0;
+  levels.forEach(function (lv, i) { lv.steps.forEach(function (st, j) { all++; if (isPass(i + "." + j)) done++; }); });
+  return Math.round(done / all * 100);
+}
+
+function isPass(id) { return passed[id] === true; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(passed)); } catch (e) {} }
+function saveDrafts() { try { localStorage.setItem(DKEY, JSON.stringify(drafts)); } catch (e) {} }
+function frame(html) {
+  return '<body style="margin:0;padding:12px;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;color:#151a21">' + html + '</body>';
+}
+
+var railEl = document.getElementById("rail");
+var stage = document.getElementById("stage");
+
+document.getElementById("lvlTotal").textContent = levels.length;
+
+function drawStats() {
+  document.getElementById("lvlNum").textContent = Math.min(L + 1, levels.length);
+  var pc = countDone();
+  document.getElementById("pct").textContent = pc + "%";
+  document.getElementById("barFill").style.width = pc + "%";
+}
+
+function drawRail() {
+  railEl.innerHTML = "";
+  levels.forEach(function (lv, i) {
+    var b = document.createElement("button");
+    b.className = "lvl";
+    if (i === L) b.className += " now";
+    var done = levelDone(i);
+    if (done) b.className += " done";
+    b.title = done ? "Done" : "";
+    b.innerHTML = '<span class="num">' + (done && i !== L ? "\u2713" : (i + 1)) + '</span><span class="nm">' + lv.name + '</span>';
+    b.addEventListener("click", function () { goToLevel(i); });
+    railEl.appendChild(b);
+    if (i === L) setTimeout(function () {
+      var box = railEl.parentNode, r = b.getBoundingClientRect(), br = box.getBoundingClientRect();
+      if (r.bottom > br.bottom || r.top < br.top) box.scrollTop += r.top - br.top - (br.height - r.height) / 2;
+      if (r.right > br.right || r.left < br.left) railEl.scrollLeft += r.left - br.left - 12;
+    }, 0);
+  });
+}
+
+function goToLevel(i) {
+  L = i;
+  S = 0;
+  render();
+  window.scrollTo({ top: 0 });
+}
+
+function goNext() {
+  var lv = levels[L];
+  if (lv.steps[S].read && !isPass(L + "." + S)) { passed[L + "." + S] = true; save(); }
+  if (S < lv.steps.length - 1) { S++; render(); return; }
+  if (L < levels.length - 1) { L++; S = 0; render(); return; }
+  drawReview();
+}
+
+/* Last check: a few questions about the tags. Kind words, a result at the end. */
+var QUIZ = [
+  {
+    q: 'Which tag makes a big name at the top of the page?',
+    options: [
+      { t: '&lt;p&gt;', ok: false },
+      { t: '&lt;h1&gt;', ok: true },
+      { t: '&lt;b&gt;', ok: false }
+    ],
+    yes: 'Yes! <code>h1</code> is the biggest name on the page.',
+    no: 'Not this one. <code>p</code> is for words, and <code>b</code> only makes words thick. <code>h1</code> makes the big name.'
+  },
+  {
+    q: 'Which tag makes one item in a list?',
+    options: [
+      { t: '&lt;li&gt;', ok: true },
+      { t: '&lt;ul&gt;', ok: false },
+      { t: '&lt;br&gt;', ok: false }
+    ],
+    yes: 'Yes! <code>li</code> is one item of a list.',
+    no: 'Close one. <code>ul</code> holds the whole list, and <code>br</code> only jumps down. Each item inside the list is <code>li</code>.'
+  },
+  {
+    q: 'Which tag shows a picture?',
+    options: [
+      { t: '&lt;a&gt;', ok: false },
+      { t: '&lt;img&gt;', ok: true },
+      { t: '&lt;hr&gt;', ok: false }
+    ],
+    yes: 'Yes! <code>img</code> shows a picture.',
+    no: 'Not yet. <code>a</code> makes a link and <code>hr</code> makes a line. <code>img</code> shows a picture.'
+  },
+  {
+    q: 'Which tag makes words you can press to go to another page?',
+    options: [
+      { t: '&lt;link&gt;', ok: false },
+      { t: '&lt;div&gt;', ok: false },
+      { t: '&lt;a&gt;', ok: true }
+    ],
+    yes: 'Yes! <code>a</code> is a link you can press.',
+    no: 'Not this one. <code>div</code> is a box, and <code>link</code> brings in a style file. <code>a</code> makes a link you can press.'
+  },
+  {
+    q: 'Which tag sets the page name shown in the browser tab?',
+    options: [
+      { t: '&lt;title&gt;', ok: true },
+      { t: '&lt;h1&gt;', ok: false },
+      { t: '&lt;footer&gt;', ok: false }
+    ],
+    yes: 'Yes! <code>title</code> names the page in the tab at the top.',
+    no: 'Almost. <code>h1</code> is the big name on the page, and <code>footer</code> is the end of the page. <code>title</code> names the page in the tab.'
+  }
+];
+
+var qi = 0, qRight = 0, checkDone = false;
+
+function drawReview() {
+  drawStats();
+  drawRail();
+  qi = 0;
+  qRight = 0;
+  stage.innerHTML =
+    '<p class="eyebrow">Last check &middot; ' + QUIZ.length + ' questions</p>' +
+    '<h1>Quick review</h1>' +
+    '<p>You learned many tags. Let us look at a few again. No hurry.</p>' +
+    '<div id="qbox"></div>';
+  document.getElementById("lvlNum").textContent = String(levels.length);
+  drawQuestion();
+}
+
+function drawQuestion() {
+  var box = document.getElementById("qbox");
+  if (!box) return;
+  var q = QUIZ[qi];
+  box.innerHTML =
+    '<div class="label">Question ' + (qi + 1) + ' of ' + QUIZ.length + '</div>' +
+    '<p class="qtext">' + q.q + '</p>' +
+    '<div class="opts" id="opts">' + q.options.map(function (o, i) {
+      return '<button class="opt" data-i="' + i + '">' + o.t + '</button>';
+    }).join("") + '</div>' +
+    '<p class="say" id="qsay"></p>' +
+    '<div class="row" id="qrow"></div>';
+  var btns = box.querySelectorAll(".opt");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener("click", function () {
+      answer(Number(this.getAttribute("data-i")), btns);
+    });
+  }
+}
+
+function answer(pick, btns) {
+  var q = QUIZ[qi];
+  var right = q.options[pick].ok === true;
+  if (right) qRight++;
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].disabled = true;
+    if (q.options[i].ok) btns[i].className = "opt right";
+    else if (i === pick) btns[i].className = "opt wrong";
+  }
+  var say = document.getElementById("qsay");
+  say.className = "say " + (right ? "ok" : "try");
+  say.innerHTML = right ? q.yes : q.no;
+  var row = document.getElementById("qrow");
+  var next = document.createElement("button");
+  next.className = "btn";
+  next.textContent = qi === QUIZ.length - 1 ? "See result" : "Next question";
+  next.addEventListener("click", function () {
+    qi++;
+    if (qi >= QUIZ.length) drawResult();
+    else drawQuestion();
+  });
+  row.appendChild(next);
+  next.focus();
+}
+
+function drawResult() {
+  checkDone = true;
+  var n = QUIZ.length;
+  var line = qRight === n
+    ? "All right! You know your tags well."
+    : (qRight >= n - 2
+      ? "Good work. Look again at the ones you missed, then go on."
+      : "Some tags are still new. That is fine. Go back and read a level again.");
+  var box = document.getElementById("qbox");
+  box.innerHTML =
+    '<div class="label">Result</div>' +
+    '<p class="result">You got <b>' + qRight + ' of ' + n + '</b> right.</p>' +
+    '<p>' + line + '</p>' +
+    '<div class="row">' +
+      '<button class="btn ghost" id="retry">Try again</button>' +
+      '<button class="btn" id="finish">Finish</button>' +
+    '</div>';
+  document.getElementById("retry").addEventListener("click", function () {
+    qi = 0; qRight = 0;
+    drawQuestion();
+  });
+  document.getElementById("finish").addEventListener("click", function () {
+    drawComplete();
+  });
+}
+
+function draw() { render(); }
+stage.addEventListener("click", function (e) {
+  var d = e.target.closest(".dot");
+  if (!d) return;
+  var j = Number(d.getAttribute("data-s"));
+  var reached = j <= S || levels[L].steps.slice(0, j).every(function (x, k) { return isPass(L + "." + k); });
+  if (reached) { S = j; render(); }
+});
+
+function drawComplete() {
+  stage.innerHTML =
+    '<div class="complete">' +
+      '<h1>Course complete</h1>' +
+      '<p>You finished all ' + levels.length + ' levels of HTML.</p>' +
+      (checkDone ? '<p>In the last check you got <b>' + qRight + ' of ' + QUIZ.length + '</b> right.</p>' : '') +
+      '<p>Open a text file. Save it as <code>my-page.html</code>. Build your own page now.</p>' +
+      '<div class="row" style="justify-content:center">' +
+        '<button class="btn" id="again">Start over</button>' +
+      '</div>' +
+    '</div>';
+  document.getElementById("again").addEventListener("click", function () {
+    passed = {};
+    drafts = {};
+    save();
+    saveDrafts();
+    L = 0; S = 0;
+    savePlace();
+    draw();
+  });
+  document.getElementById("lvlNum").textContent = String(levels.length);
+}
+
+function render() {
+  drawStats();
+  drawRail();
+  var lv = levels[L];
+  var st = lv.steps[S];
+  var total = lv.steps.length;
+  savePlace();
+  stage.scrollTop = 0;
+  var kind = st.read ? "read" : (st.practice ? "practice" : "quiz");
+  var kindName = st.read ? "Read" : (st.practice ? "Try it" : "Question");
+  var dots = '<div class="dots">' + lv.steps.map(function (x, j) {
+    var c = "dot" + (j === S ? " now" : (isPass(L + "." + j) ? " done" : ""));
+    return '<button class="' + c + '" data-s="' + j + '" aria-label="Step ' + (j + 1) + '"></button>';
+  }).join("") + '</div>';
+  var head = '<p class="eyebrow">Level ' + (L + 1) + ' of ' + levels.length + ' &middot; Step ' + (S + 1) + ' of ' + total +
+             '<span class="kind ' + kind + '">' + kindName + '</span></p>' +
+             '<h1>' + lv.name + '</h1>' + dots;
+
+  if (st.quiz) {
+    var q = st.quiz;
+    stage.innerHTML = head +
+      '<div class="label">Question</div>' +
+      (q.code ? '<pre><code>' + q.code + '</code></pre>' : '') +
+      '<p class="qtext">' + q.q + '</p>' +
+      '<div class="opts">' + q.options.map(function (o, i) {
+        return '<button class="opt" data-i="' + i + '">' + o.t + '</button>';
+      }).join("") + '</div>' +
+      '<p class="say" id="qsay"></p>' +
+      '<div class="row">' +
+        (S > 0 ? '<button class="btn ghost" id="back">Back</button>' : '') +
+        '<button class="btn" id="next" disabled>Continue</button>' +
+      '</div>';
+    var stepId = L + "." + S;
+    stage.querySelectorAll(".opt").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var pick = Number(btn.dataset.i);
+        var right = q.options[pick].ok;
+        if (right) {
+          stage.querySelectorAll(".opt").forEach(function (b, i) {
+            b.disabled = true;
+            if (q.options[i].ok) b.className = "opt right";
+          });
+        } else {
+          btn.className = "opt wrong";
+          btn.disabled = true;
+        }
+        var say = document.getElementById("qsay");
+        say.className = "say " + (right ? "ok" : "try");
+        say.innerHTML = right ? q.yes : q.no + " Try again.";
+        if (right) document.getElementById("next").focus();
+        if (right && !isPass(stepId)) {
+          passed[stepId] = true;
+          save();
+          drawStats();
+          drawRail();
+        }
+        document.getElementById("next").disabled = !right;
+      });
+    });
+    document.getElementById("next").addEventListener("click", goNext);
+    var qback = document.getElementById("back");
+    if (qback) qback.addEventListener("click", function () { S--; draw(); });
+    var qnext = document.getElementById("next");
+    if (isPass(stepId)) {
+      qnext.disabled = false;
+      stage.querySelectorAll(".opt").forEach(function (b, i) {
+        b.disabled = true;
+        if (q.options[i].ok) b.className = "opt right";
+      });
+      var qs = document.getElementById("qsay");
+      qs.className = "say ok";
+      qs.innerHTML = q.yes;
+    }
+    return;
+  }
+
+  if (st.fill) {
+    var f = st.fill;
+    stage.innerHTML = head +
+      '<div class="label">Fill in the blank</div>' +
+      '<p class="qtext">' + f.q + '</p>' +
+      '<div class="fill">' + f.before + '<input id="fillIn" autocomplete="off" spellcheck="false" aria-label="Your answer">' + f.after + '</div>' +
+      '<p class="say" id="fsay"></p>' +
+      '<div class="row">' +
+        (S > 0 ? '<button class="btn ghost" id="back">Back</button>' : '') +
+        '<button class="btn" id="checkFill">Check</button>' +
+        '<button class="btn" id="next" disabled>Continue</button>' +
+      '</div>';
+    var fId = L + "." + S;
+    var empty = document.getElementById("fillIn");
+    var fsay = document.getElementById("fsay");
+    var fnext = document.getElementById("next");
+    function markFill(ok, done) {
+      empty.className = ok ? "good" : "bad";
+      fsay.className = "say " + (ok ? "ok" : "try");
+      fsay.innerHTML = ok ? f.yes : f.no;
+      fnext.disabled = !ok;
+      if (ok && !isPass(fId)) {
+        passed[fId] = true;
+        save();
+        drawStats();
+        drawRail();
+      }
+      if (done) empty.focus();
+    }
+    document.getElementById("checkFill").addEventListener("click", function () {
+      markFill(empty.value.trim().toLowerCase() === f.answer.toLowerCase(), true);
+    });
+    empty.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") markFill(empty.value.trim().toLowerCase() === f.answer.toLowerCase(), false);
+    });
+    fnext.addEventListener("click", goNext);
+    var fback = document.getElementById("back");
+    if (fback) fback.addEventListener("click", function () { S--; draw(); });
+    if (isPass(fId)) {
+      empty.value = f.answer;
+      markFill(true, false);
+    }
+    return;
+  }
+
+  if (st.read) {
+    stage.innerHTML = head +
+      '<div id="body"></div>' +
+      '<div class="row">' +
+        (S > 0 ? '<button class="btn ghost" id="back">Back</button>' : '') +
+        '<button class="btn" id="next">Continue</button>' +
+      '</div>';
+    var tpl = document.getElementById(st.read);
+    document.getElementById("body").appendChild(tpl.content.cloneNode(true));
+    document.getElementById("next").addEventListener("click", goNext);
+    var back = document.getElementById("back");
+    if (back) back.addEventListener("click", function () { S--; draw(); });
+    return;
+  }
+
+  var p = st.practice;
+  stage.innerHTML = head +
+      '<div class="goal"><b>Practice.</b> ' + p.goal + '</div>' +
+    '<div class="work">' +
+      '<div class="pane">' +
+        '<div class="label">Type here <span style="text-transform:none;font-weight:500;letter-spacing:0">&middot; Ctrl+Enter to check</span></div>' +
+        '<textarea id="edit" spellcheck="false"></textarea>' +
+      '</div>' +
+      '<div class="pane">' +
+        '<div class="label">Your page</div>' +
+        '<iframe id="out" title="Your page"></iframe>' +
+      '</div>' +
+    '</div>' +
+    '<div class="tools">' +
+      '<button class="small" id="hintBtn" type="button">Need a hint?</button>' +
+      '<button class="small" id="resetBtn" type="button">Start this box again</button>' +
+    '</div>' +
+    '<div class="hint" id="hint">' + (p.no ? p.no.replace(/^Not yet\.\s*/, "").replace(/</g, "&lt;") : "Read the lesson again, then change the code.") + '</div>' +
+    '<p class="say" id="say"></p>' +
+    '<div class="row">' +
+      (S > 0 ? '<button class="btn ghost" id="back">Back</button>' : '') +
+      '<button class="btn" id="check">Check my work</button>' +
+    '</div>';
+
+  var edit = document.getElementById("edit");
+  var out = document.getElementById("out");
+  var say = document.getElementById("say");
+  var stepId = L + "." + S;
+  edit.value = typeof drafts[stepId] === "string" ? drafts[stepId] : p.start;
+  out.srcdoc = frame(edit.value);
+  edit.addEventListener("input", function () {
+    out.srcdoc = frame(edit.value);
+    if (edit.value === p.start) delete drafts[stepId];
+    else drafts[stepId] = edit.value;
+    saveDrafts();
+  });
+
+  var back = document.getElementById("back");
+  if (back) back.addEventListener("click", function () { S--; draw(); });
+
+  document.getElementById("hintBtn").addEventListener("click", function () {
+    document.getElementById("hint").classList.toggle("show");
+  });
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    edit.value = p.start;
+    delete drafts[stepId];
+    saveDrafts();
+    out.srcdoc = frame(edit.value);
+    say.textContent = "";
+    edit.focus();
+  });
+  edit.addEventListener("keydown", function (e) {
+    if (e.key === "Tab" && !e.shiftKey) {
+      e.preventDefault();
+      var a = edit.selectionStart, b = edit.selectionEnd;
+      edit.value = edit.value.slice(0, a) + "  " + edit.value.slice(b);
+      edit.selectionStart = edit.selectionEnd = a + 2;
+      edit.dispatchEvent(new Event("input"));
+    }
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      document.querySelector("#stage .row .btn:last-child").click();
+    }
+  });
+
+  function markPassed() {
+    var btn = document.getElementById("check");
+    btn.className = "btn ok";
+    btn.textContent = "Next \u2192";
+    var clone = btn.cloneNode(true);
+    btn.parentNode.replaceChild(clone, btn);
+    clone.addEventListener("click", goNext);
+    return clone;
+  }
+  document.getElementById("check").addEventListener("click", function () {
+    var changed = edit.value.trim() !== p.start.trim();
+    if (changed && p.test(edit.value)) {
+      say.className = "say ok";
+      say.textContent = p.yes;
+      passed[L + "." + S] = true;
+      drafts[stepId] = edit.value;
+      save();
+      saveDrafts();
+      drawStats();
+      drawRail();
+      markPassed().focus();
+    } else {
+      say.className = "say no";
+      say.textContent = changed ? (p.no || "Not yet. Read the lesson again.") : "Change the words first. Then press Check again.";
+    }
+  });
+
+  if (isPass(stepId)) {
+    say.className = "say ok";
+    say.textContent = "You already did this one. Press Next, or try again for practice.";
+    markPassed();
+  }
+}
+
+draw();
+</script>
+</body>
+</html>
